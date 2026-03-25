@@ -53,8 +53,13 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(
   cors({
-    origin: FRONTEND_URL,
-    credentials: true, // allow cookies
+    origin: [
+      "https://convertly-frontend.netlify.app",
+      "https://69c2d0c46ff559cbfa72b454--convertly-frontend.netlify.app",
+      "http://localhost:3000",
+      "http://localhost:5173",
+    ],
+    credentials: true,
   })
 );
 
@@ -77,7 +82,7 @@ function getOrCreateUser(req, res) {
     res.cookie("convertly_uid", userId, {
       maxAge: 365 * 24 * 60 * 60 * 1000,
       httpOnly: true,
-      sameSite: "lax",
+      sameSite: "none",
       secure: process.env.NODE_ENV === "production",
     });
 
