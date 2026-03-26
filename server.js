@@ -159,7 +159,7 @@ app.post("/api/create-checkout-session", checkoutLimiter, async (req, res) => {
       mode: "subscription",
 
       // Where to send the user after payment
-      success_url: `${FRONTEND_URL}/convertly.html?payment=success&session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${FRONTEND_URL}/index.html?payment=success&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${FRONTEND_URL}?payment=canceled`,
 
       // Pre-fill customer email if we have it
